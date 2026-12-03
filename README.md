@@ -26,17 +26,7 @@ The button is wired between 3V3 and the MCU pin with no external resistor, so th
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A[Button press on PC1] --> B[EXTI callback]
-    B -->|starts| C[TIM2, 50 ms one-shot]
-    C --> D[TIM2 callback]
-    D -->|pin still high| E[Toggle LED, set to_send]
-    F[TIM3, 1 s periodic] --> G[TIM3 callback]
-    G -->|sets| H[to_send flag]
-    E --> H
-    H --> I[Main loop sends LED ON / LED OFF over UART]
-```
+![Application architecture](docs/architecture.svg)
 
 1. A rising edge on the button pin triggers the EXTI interrupt. Its callback only starts TIM2. If TIM2 is already running, the edge is ignored, which filters out the contact bounce.
 2. After 50 ms, the TIM2 interrupt fires. The callback stops the timer and reads the button pin again. If it is still high, the press is real: the LED is toggled and a message is requested.
@@ -79,6 +69,21 @@ The project is built with CMake in VS Code using the STM32Cube extension.
 3. Flash and debug with `F5`, using an ST-LINK probe connected over SWD.
 
 Without a probe, the board can be flashed over USB using the built-in bootloader: hold BOOT0 high while powering the board, then program the generated `.elf` with STM32CubeProgrammer using the USB connection.
+
+## Documentation
+
+Project documentation:
+
+- [Application architecture](docs/architecture.svg): interrupts, flags and the main loop
+- [Button schematic](docs/button_schematic.png): active-high button with internal pulldown
+
+Reference documentation (available from [st.com](https://www.st.com)):
+
+- [RM0444, STM32G0x1 reference manual](https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf): EXTI, timers, USART, GPIO and boot configuration
+- STM32G0B1 datasheet (DS13560): pinout and electrical characteristics
+- UM2319, description of STM32G0 HAL and low-layer drivers
+- UM1718, STM32CubeMX user manual
+- AN2606, STM32 microcontroller system memory boot mode (USB DFU bootloader)
 
 ## Tools
 
