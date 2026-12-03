@@ -1,0 +1,27 @@
+name: Firmware Release
+
+on:
+  push:
+    tags:
+      - 'v*' # tag needs to start with 'v' followed by version number, e.g., v1.0.0
+
+jobs:
+  # ==========================================
+  # 1. STM32 Cross-Compile
+  build-firmware:
+    name: Build Firmware
+    permissions:
+      contents: read
+    uses: ARTTU-Software/.github/.github/workflows/stm32-build.yml@main
+    secrets: inherit
+
+  # ==========================================
+  # 2. Create Release
+  publish-release:
+    name: Publish Release
+    needs: build-firmware
+    permissions:
+      contents: write
+    uses: ARTTU-Software/.github/.github/workflows/create-release.yml@main
+    with:
+      artifact_name: 'stm32-artifacts'

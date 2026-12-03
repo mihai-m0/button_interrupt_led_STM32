@@ -1,0 +1,78 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build (Debug)",
+            "type": "process",
+            "command": "cube-cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build/Debug"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "Flash (USB DFU)",
+            "type": "process",
+            "command": "${env:LOCALAPPDATA}\\stm32cube\\bundles\\programmer\\2.23.0\\bin\\STM32_Programmer_CLI.exe",
+            "args": [
+                "-c",
+                "port=usb1",
+                "-w",
+                "${workspaceFolder}/build/Debug/ART27_Tutorial_Board.elf",
+                "-v",
+                "-s"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build & Flash (USB DFU)",
+            "dependsOn": [
+                "Build (Debug)",
+                "Flash (USB DFU)"
+            ],
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Flash (ST-Link SWD)",
+            "type": "process",
+            "command": "${env:LOCALAPPDATA}\\stm32cube\\bundles\\programmer\\2.23.0\\bin\\STM32_Programmer_CLI.exe",
+            "args": [
+                "-c",
+                "port=SWD",
+                "shared",
+                "-w",
+                "${workspaceFolder}/build/Debug/ART27_Tutorial_Board.elf",
+                "-v",
+                "-rst"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": []
+        }
+    ]
+}

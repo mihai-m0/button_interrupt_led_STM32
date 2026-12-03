@@ -1,0 +1,45 @@
+name: Firmware CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ==========================================
+  # Ceedling Unit Tests
+  run-tests:
+    name: Ceedling Unit Tests
+    if: github.event.pull_request.draft == false
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    uses: ARTTU-Software/.github/.github/workflows/ceedling-test.yml@main
+
+  # ==========================================
+  # STM32 Cross-Compile
+  call-global-build:
+    name: STM32 Cross-Compile
+    if: github.event.pull_request.draft == false
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: ARTTU-Software/.github/.github/workflows/stm32-build.yml@main
+    secrets: inherit
+
+  # ==========================================
+  # Clang-Tidy Analysis
+  call-global-linter:
+    name: Clang-Tidy Analysis
+    needs: call-global-build
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+    uses: ARTTU-Software/.github/.github/workflows/linter.yml@main
+    with:
+      artifact_name: 'stm32-artifacts'
