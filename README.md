@@ -58,7 +58,7 @@ LED ON
 LED ON
 ```
 
-One line appears every second, plus an extra line each time the button is pressed.
+One line appears every second,stating whether the led is on or off.
 
 ## Build and flash
 
@@ -66,9 +66,6 @@ The project is built with CMake in VS Code using the STM32Cube extension.
 
 1. Generate the code with STM32CubeMX (already done in this repository).
 2. Build with `Ctrl+Shift+B`.
-3. Flash and debug with `F5`, using an ST-LINK probe connected over SWD.
-
-Without a probe, the board can be flashed over USB using the built-in bootloader: hold BOOT0 high while powering the board, then program the generated `.elf` with STM32CubeProgrammer using the USB connection.
 
 ## Documentation
 
