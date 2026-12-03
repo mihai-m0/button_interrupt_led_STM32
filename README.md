@@ -85,9 +85,3 @@ Reference documentation (available from [st.com](https://www.st.com)):
 - UM1718, STM32CubeMX user manual
 - AN2606, STM32 microcontroller system memory boot mode (USB DFU bootloader)
 
-## Tools
-
-- STM32CubeMX
-- VS Code with the STM32Cube extension
-- STM32CubeProgrammer
-- Arm GNU toolchain (`arm-none-eabi-gcc`)
